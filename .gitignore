@@ -1,0 +1,5 @@
+# Outputs
+*.pdf
+
+# macOS
+.DS_Store
