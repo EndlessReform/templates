@@ -1,4 +1,4 @@
-% sane.latex — a pandoc template for Pagella on letter paper.
+% academic_pagella.latex — a pandoc template for Pagella on letter paper.
 %
 % Usage:
 %   pandoc input.md -o output.pdf --template=academic_pagella.latex --pdf-engine=pdflatex

@@ -8,7 +8,7 @@ A minimal set of HTML and $\LaTeX$ templates for pretty-printing Markdown.
 For use with Pandoc.
 
 ```bash
-pandoc example.md -o example.pdf --template=academic_pagella.latex --pdf-engine=pdflatex
+pandoc example.md --from gfm -o example.pdf --template=academic_pagella.latex --pdf-engine=pdflatex
 ```
 
 ### Available templates
