@@ -98,8 +98,12 @@ $endif$
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{calc}
+\usepackage{etoolbox}
 % Increase row height slightly for better readability in dense tables.
 \renewcommand{\arraystretch}{1.22}
+% Render table text at 9pt while keeping body text at document 11pt.
+\AtBeginEnvironment{tabular}{\fontsize{9}{11}\selectfont}
+\AtBeginEnvironment{longtable}{\fontsize{9}{11}\selectfont}
 % Pandoc may emit \LTcaptype{none} for captionless longtables; define the
 % counter defensively so LaTeX doesn't fail with "No counter 'none' defined."
 \makeatletter
