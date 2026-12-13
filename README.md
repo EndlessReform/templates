@@ -2,19 +2,6 @@
 
 A minimal set of Academic Pagella templates for native Typst and for converting Markdown to PDF.
 
-## Native Typst
-
-Import `academic-pagella` from [academic_pagella.typ](academic_pagella.typ). The
-[standalone fixture](test-input/standalone-test.typ) shows the title options,
-tables, and footnotes. Tag Japanese passages with `#text(lang: "ja")[日本語]`.
-
-```bash
-typst compile --root . --font-path fonts test-input/standalone-test.typ standalone-test.pdf
-```
-
-The repo-local [Academic Pagella Typst skill](.agents/skills/academic-pagella-typst/SKILL.md)
-covers creating and compiling native Typst documents.
-
 ## Markdown to Typst
 
 From the repository root, use the Pandoc template and the bundled Pagella fonts.
@@ -32,6 +19,19 @@ The template pairs Pagella with bundled Noto Serif JP for Japanese text. Set
 `lang: ja` in the YAML frontmatter for a Japanese document, or tag Japanese
 passages with `[日本語]{lang=ja}` in a multilingual document. Set
 `-V CJKmainfont="Font Name"` to supply your own CJK fallback.
+
+The repo-local [Academic Pagella Typst skill](.agents/skills/academic-pagella-typst/SKILL.md)
+covers both workflows.
+
+## Native Typst
+
+Import `academic-pagella` from [academic_pagella.typ](academic_pagella.typ). The
+[standalone fixture](test-input/standalone-test.typ) shows the title options,
+tables, and footnotes. Tag Japanese passages with `#text(lang: "ja")[日本語]`.
+
+```bash
+typst compile --root . --font-path fonts test-input/standalone-test.typ standalone-test.pdf
+```
 
 ## LaTeX
 
