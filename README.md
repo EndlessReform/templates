@@ -2,6 +2,63 @@
 
 A minimal set of Academic Pagella templates for native Typst and for converting Markdown to PDF.
 
+## Quickstart & Prerequisites
+
+The Typst workflow requires **Pandoc**, **Typst**, and **Python 3** (stdlib only). No LaTeX / TeX Live installation is needed, and the Pagella, Latin Modern Mono, Pagella Math, and Noto Serif JP fonts are bundled in [fonts/](fonts/).
+
+### macOS
+
+```bash
+brew install pandoc typst
+```
+
+### Arch Linux
+
+Use `pandoc-cli` rather than `pandoc` to avoid pulling in the full Haskell dependency tree:
+
+```bash
+sudo pacman -S pandoc-cli typst python
+```
+
+### Debian / Ubuntu (including low-storage VPS)
+
+`pandoc` and `typst` both ship standalone static Linux binaries with no LaTeX dependencies (~200 MB total). Using upstream release binaries is recommended on Debian because `apt`'s `pandoc` is often behind Pandoc 3.x and `typst` may not be in stable repos:
+
+```bash
+sudo apt update && sudo apt install --no-install-recommends -y python3 curl ca-certificates tar xz-utils
+mkdir -p ~/.local/bin
+
+# Pandoc (check https://github.com/jgm/pandoc/releases for the latest version)
+PANDOC_VER=3.6.4
+curl -fsSL "https://github.com/jgm/pandoc/releases/download/${PANDOC_VER}/pandoc-${PANDOC_VER}-linux-amd64.tar.gz" \
+  | tar -xz --strip-components=2 -C ~/.local/bin "pandoc-${PANDOC_VER}/bin/pandoc"
+
+# Typst (check https://github.com/typst/typst/releases for the latest version)
+TYPST_VER=0.13.1
+curl -fsSL "https://github.com/typst/typst/releases/download/v${TYPST_VER}/typst-x86_64-unknown-linux-musl.tar.xz" \
+  | tar -xJ --strip-components=1 -C ~/.local/bin "typst-x86_64-unknown-linux-musl/typst"
+```
+
+Ensure `~/.local/bin` is on your `PATH` (for example in `~/.profile` or `~/.bashrc`). If you prefer `apt` for Pandoc on a recent Debian/Ubuntu release, `sudo apt install --no-install-recommends pandoc` will not install TeX Live.
+
+### Global skill & CLI
+
+From the repository root, symlink the skill globally for agents and optionally expose `render.py` on `PATH`:
+
+```bash
+mkdir -p ~/.agents/skills ~/.local/bin
+ln -s "$(pwd)/.agents/skills/academic-pagella-typst" ~/.agents/skills/academic-pagella-typst
+ln -s "$(pwd)/.agents/skills/academic-pagella-typst/scripts/render.py" ~/.local/bin/academic-pagella
+```
+
+[render.py](.agents/skills/academic-pagella-typst/scripts/render.py) dereferences symlinks automatically, so it works from any working directory:
+
+```bash
+academic-pagella document.md
+```
+
+On Linux, Latin, math, monospace, and Japanese (`lang: ja` or `[日本語]{lang=ja}`) work out of the box via bundled fonts. For untagged Chinese/Korean text, install `fonts-noto-cjk` (Debian) or `noto-fonts-cjk` (Arch) and pass `-- -V CJKmainfont="Noto Serif CJK SC"`.
+
 ## Markdown to Typst
 
 From the repository root, use the Pandoc template and the bundled Pagella fonts.
