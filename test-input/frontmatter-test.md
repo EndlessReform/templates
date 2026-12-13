@@ -21,7 +21,7 @@ The template (`academic_pagella.latex`) supports metadata through YAML frontmatt
 Run this file to verify the metadata appears correctly:
 
 ```bash
-pandoc test-input/frontmatter-test.md --from gfm -o test-output.pdf --template=academic_pagella.latex --pdf-engine=pdflatex
+pandoc test-input/frontmatter-test.md --from gfm -o test-output.pdf --template=academic_pagella.latex --pdf-engine=xelatex
 ```
 
 ## Content
